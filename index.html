@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hangman — Web UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&family=Press+Start+2P&family=Audiowide&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>HANGMAN</h1>
+
+    <div class="controls">
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="animals">Animals</option>
+        <option value="countries">Countries</option>
+        <option value="food">Food</option>
+      </select>
+      <button id="newGame">New Game</button>
+      <button id="giveUp" class="muted">Give Up</button>
+    </div>
+
+    <section class="game">
+      <div class="hangman-canvas" aria-hidden="true">
+        <svg id="hangman" viewBox="0 0 120 140"></svg>
+      </div>
+
+      <div class="status">
+        <div id="word" class="word" aria-live="polite"></div>
+        <div id="letters" class="letters"></div>
+        <div class="meta">
+          <div>Incorrect: <span id="incorrectCount">0</span>/<span id="maxLives">6</span></div>
+          <div id="message" class="message"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="overlay-card">
+        <h2 id="overlay-title">YOU WIN!</h2>
+        <p id="overlay-sub" class="overlay-sub">Good job.</p>
+        <div id="overlay-content" class="overlay-content"></div>
+        <div class="overlay-actions">
+          <button id="overlay-new" class="primary">New Game</button>
+          <button id="overlay-change" class="muted">Change Category</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <small>Built from local word lists: animals, countries, food.</small>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

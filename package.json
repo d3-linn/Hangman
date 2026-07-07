@@ -1,0 +1,11 @@
+{
+  "name": "hangman-web",
+  "version": "1.0.0",
+  "description": "Simple Hangman web UI served by a minimal Node static server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js 8000"
+  },
+  "author": "",
+  "license": "MIT"
+}

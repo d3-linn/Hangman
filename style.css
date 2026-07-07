@@ -1,0 +1,84 @@
+/* Variable */
+:root{
+	/* fonts */
+	--font-sans: "Quicksand", "Inter", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+	--font-heading: "Silkscreen", "Audiowide", "Poppins", var(--font-sans);
+	--font-serif: "Merriweather", Georgia, "Times New Roman", serif;
+	--font-fun: "Fredoka One", "Baloo 2", var(--font-sans);
+
+	/*Color */
+	--bg-1: #ece6d4;
+	--bg-grad-start: #9d9d8c;
+	--bg-grad-end: #9d9d8c;
+	--text: #0b2447;
+	--muted: #6b7a90;
+	--accent: #92A8B3; /* fun accent */
+
+	/* heading sizes (easy to tweak) */
+	--h1-size: 28px;
+	--h2-size: 30px;
+	--h3-size: 18px;
+	--h-letter-spacing: 0.5px;
+}
+
+/* Base Layout */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--font-sans);margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg-grad-start),var(--bg-grad-end));color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px}
+
+/* Container and Header */
+.container{width:100%;max-width:820px;background:var(--bg-1);padding:20px;border-radius:12px;box-shadow:0 6px 30px rgba(19,78,173,0.06)}
+h1{margin:0 0 12px;font-size:var(--h1-size);font-family:'Press Start 2P', var(--font-heading);letter-spacing:var(--h-letter-spacing);text-transform:uppercase}
+
+/* Controls */
+.controls{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.controls label{font-size:14px}
+.controls select, .controls button{padding:8px 12px;border-radius:8px;border:1px solid #d6e0f0;background:white}
+.controls button{cursor:pointer}
+.controls select:focus, .controls button:focus{outline:none;box-shadow:0 4px 18px rgba(11,108,255,0.12)}
+.controls .muted{background:#fff7ef;border-color:#ffe2c6}
+
+/* Game Area*/
+.game{display:flex;gap:20px;align-items:flex-start}
+.hangman-canvas{width:160px;height:220px;display:flex;align-items:center;justify-content:center}
+#hangman{width:120px;height:140px}
+.status{flex:1}
+
+/* Word Display */
+.word{font-size:28px;letter-spacing:6px;margin-bottom:14px}
+
+/* Keyboard  */
+.letters{display:flex;flex-wrap:wrap;gap:8px}
+.letter-btn{min-width:36px;height:36px;border-radius:8px;border:1px solid #cfe0ff;background:#f4f9ff;display:inline-grid;place-items:center;cursor:pointer}
+.letter-btn.disabled{opacity:.45;cursor:default}
+
+/* Message*/
+.meta{margin-top:12px;display:flex;gap:14px;align-items:center}
+.message{font-weight:600}
+.win{color:green}
+.lose{color:#d9534f}
+footer{margin-top:18px;text-align:center;color:var(--muted)}
+
+/* OVERLAY (win/lose / chooser) */
+.overlay{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;background:linear-gradient(rgba(2,6,23,0.45),rgba(2,6,23,0.45));backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .18s ease}
+.overlay[aria-hidden="false"]{opacity:1;pointer-events:auto}
+.overlay-card{width: 400px;max-width:150%;height:auto;padding:50px 50px;border-radius:16px;background:#92A8B3;color:white;box-shadow:0 30px 60px rgba(11,108,255,0.12);display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(24px);transition:transform .22s ease}
+.overlay[aria-hidden="false"] .overlay-card{transform:translateY(0)}
+.overlay-card h2{margin:6px 0 6px;font-size:var(--h2-size);color:#fff;font-family:var(--font-heading)}
+.overlay-sub{margin:0 0 8px;color:rgba(255,255,255,0.92)}
+.overlay-content{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.overlay-actions{display:flex;gap:12px;justify-content:center;margin-top:auto}
+.overlay .primary{background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.18);padding:12px 16px;border-radius:10px;cursor:pointer;backdrop-filter:blur(4px)}
+.overlay .primary:hover{background:rgba(255,255,255,0.18)}
+.overlay .muted{background:transparent;border:1px solid rgba(255,255,255,0.18);color:white;padding:10px 14px;border-radius:10px;cursor:pointer}
+.overlay-category-select{width:100%;padding:20px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.12);color:rgb(126, 144, 180)}
+
+
+/* RESPONSIVE */
+@media (max-width:700px){
+	.game{flex-direction:column;align-items:center}
+	.hangman-canvas{order:2}
+	.overlay{justify-content:center}
+	.overlay-card{width:92%;height:auto;border-radius:12px;padding:18px}
+	.overlay-actions{flex-wrap:wrap}
+}
